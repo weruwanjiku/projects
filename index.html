@@ -1,0 +1,627 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechLink Kenya | Connecting IT Professionals with Employers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+  <!-- Header Navigation -->
+  <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-3">
+        <!-- Logo -->
+        <a href="javascript:void(0)" class="flex items-center" id="logo-link">
+          <span class="text-2xl font-bold text-primary">Tech<span class="text-secondary">Link</span></span>
+          <span class="ml-1 text-gray-500 hidden md:inline">Kenya</span>
+        </a>
+
+        <!-- Desktop Navigation - Change from md:flex to lg:flex -->
+        <nav class="hidden lg:flex space-x-6">
+          <a href="index.html" class="nav-link active-nav text-gray-800 hover:text-primary" id="home-nav">Home</a>
+          <a href="jobs.html" class="nav-link text-gray-800 hover:text-primary" id="jobs-nav">Jobs</a>
+          <a href="employers.html" class="nav-link text-gray-800 hover:text-primary" id="employers-nav">Employers</a>
+          <a href="about.html" class="nav-link text-gray-800 hover:text-primary" id="about-nav">About</a>
+          <a href="contact.html" class="nav-link text-gray-800 hover:text-primary" id="contact-nav">Contact</a>
+        </nav>
+
+        <!-- Auth Buttons (Desktop) - Change from md:flex to lg:flex -->
+        <div class="hidden lg:flex items-center space-x-4">
+        <a href="login.html" class="text-primary hover:text-blue-700 font-medium" id="login-btn">Login</a>
+        <a href="register.html" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium" id="signup-btn">Sign Up</a>
+        </div>
+
+        <!-- Mobile Menu Button - Change from md:hidden to block lg:hidden -->
+        <button class="block lg:hidden text-gray-800 focus:outline-none" id="mobile-menu-btn">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-menu fixed top-0 left-0 bottom-0 w-64 bg-white shadow-lg z-50 p-4" id="mobile-menu">
+      <div class="flex justify-between items-center mb-6">
+        <span class="text-2xl font-bold text-primary">Tech<span class="text-secondary">Link</span></span>
+        <button class="text-gray-800 focus:outline-none" id="close-menu-btn">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="text-gray-800 hover:text-primary py-2 border-b border-gray-200" id="mobile-home-nav">Home</a>
+        <a href="jobs.html" class="text-gray-800 hover:text-primary py-2 border-b border-gray-200" id="mobile-jobs-nav">Jobs</a>
+        <a href="employers.html" class="text-gray-800 hover:text-primary py-2 border-b border-gray-200" id="mobile-employers-nav">Employers</a>
+        <a href="about.html" class="text-gray-800 hover:text-primary py-2 border-b border-gray-200" id="mobile-about-nav">About</a>
+        <a href="contact.html" class="text-gray-800 hover:text-primary py-2 border-b border-gray-200" id="mobile-contact-nav">Contact</a>
+        <a href="login.html" class="text-primary hover:text-blue-700 font-medium py-2" id="mobile-login-btn">Login</a>
+        <a href="register.html" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium text-center" id="mobile-signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container mx-auto px-4 mt-20">
+    <!-- Landing Page -->
+    <section id="landing-page" class="page active">
+      <!-- Hero Section -->
+      <div class="hero flex items-center justify-center rounded-xl overflow-hidden mb-10">
+        <div class="text-center px-4 py-16">
+          <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Find Your Dream IT Job in Kenya</h1>
+          <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+            Connecting talented IT professionals with top employers across Kenya
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="javascript:void(0)" class="btn-primary px-6 py-3 rounded-md font-medium text-lg" id="job-seeker-cta">
+              I'm looking for a job
+            </a>
+            <a href="javascript:void(0)" class="btn-secondary px-6 py-3 rounded-md font-medium text-lg" id="employer-cta">
+              I'm hiring tech talent
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-10">Explore IT Categories</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div class="card bg-white rounded-xl shadow-md p-6 text-center hover:bg-blue-50">
+            <div class="bg-blue-100 text-primary p-3 rounded-full inline-flex mb-4">
+              <i class="fas fa-code text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Software Development</h3>
+            <p class="text-gray-600 text-sm">Web, Mobile & Desktop Applications</p>
+          </div>
+          <div class="card bg-white rounded-xl shadow-md p-6 text-center hover:bg-blue-50">
+            <div class="bg-blue-100 text-primary p-3 rounded-full inline-flex mb-4">
+              <i class="fas fa-network-wired text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Networking</h3>
+            <p class="text-gray-600 text-sm">Infrastructure & Cloud Services</p>
+          </div>
+          <div class="card bg-white rounded-xl shadow-md p-6 text-center hover:bg-blue-50">
+            <div class="bg-blue-100 text-primary p-3 rounded-full inline-flex mb-4">
+              <i class="fas fa-shield-alt text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Cybersecurity</h3>
+            <p class="text-gray-600 text-sm">Protection & Risk Management</p>
+          </div>
+          <div class="card bg-white rounded-xl shadow-md p-6 text-center hover:bg-blue-50">
+            <div class="bg-blue-100 text-primary p-3 rounded-full inline-flex mb-4">
+              <i class="fas fa-chart-line text-2xl"></i>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Data Analysis</h3>
+            <p class="text-gray-600 text-sm">Business Intelligence & Insights</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-10">How TechLink Works</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</div>
+              <h3 class="font-semibold text-lg">Create Your Profile</h3>
+            </div>
+            <p class="text-gray-600">Register as a job seeker or employer and complete your profile with relevant information.</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">2</div>
+              <h3 class="font-semibold text-lg">Connect & Match</h3>
+            </div>
+            <p class="text-gray-600">Our system will match job seekers with suitable opportunities based on skills and preferences.</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</div>
+              <h3 class="font-semibold text-lg">Apply & Hire</h3>
+            </div>
+            <p class="text-gray-600">Apply for positions or review applications, all within our streamlined platform.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Jobs Section -->
+      <div class="mb-16">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl md:text-3xl font-bold">Featured Jobs</h2>
+          <a href="javascript:void(0)" class="text-primary hover:text-blue-700 flex items-center">
+            View all jobs <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="job-card bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="font-bold text-lg mb-1">Senior Full Stack Developer</h3>
+                <p class="text-gray-600 text-sm">Safaricom PLC, Nairobi</p>
+              </div>
+              <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">Full-time</span>
+            </div>
+            <div class="mb-4">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">AWS</span>
+              </div>
+              <p class="text-gray-700 text-sm line-clamp-3">
+                We are looking for an experienced Full Stack Developer to join our dynamic team, creating scalable software solutions...
+              </p>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-500 text-sm">Posted 2 days ago</span>
+              <a href="javascript:void(0)" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded">Apply Now</a>
+            </div>
+          </div>
+          <div class="job-card bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="font-bold text-lg mb-1">Cybersecurity Specialist</h3>
+                <p class="text-gray-600 text-sm">Equity Bank, Nairobi</p>
+              </div>
+              <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">Full-time</span>
+            </div>
+            <div class="mb-4">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="skill-tag">Network Security</span>
+                <span class="skill-tag">CISSP</span>
+                <span class="skill-tag">Firewall</span>
+                <span class="skill-tag">Penetration Testing</span>
+              </div>
+              <p class="text-gray-700 text-sm line-clamp-3">
+                Join our team to implement security measures that protect our organization's computer networks and systems from infiltration and cyberattacks...
+              </p>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-500 text-sm">Posted 5 days ago</span>
+              <a href="javascript:void(0)" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-10">Success Stories</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2016/08/20/05/38/avatar-1606916_960_720.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+              <div>
+                <h4 class="font-semibold">David Mwangi</h4>
+                <p class="text-gray-600 text-sm">Software Engineer</p>
+              </div>
+            </div>
+            <p class="text-gray-700">
+              "TechLink helped me find my dream job at a leading tech company in Nairobi. The process was smooth and the match was perfect for my skills."
+            </p>
+            <div class="mt-4 text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2016/08/20/05/36/avatar-1606914_960_720.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+              <div>
+                <h4 class="font-semibold">Sarah Otieno</h4>
+                <p class="text-gray-600 text-sm">Data Analyst</p>
+              </div>
+            </div>
+            <p class="text-gray-700">
+              "The platform's filtering system made it easy to find roles that matched my specific skills in data science. I'm now working at my ideal company."
+            </p>
+            <div class="mt-4 text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2016/08/20/05/36/avatar-1606916_960_720.png" alt="User" class="w-12 h-12 rounded-full mr-4">
+              <div>
+                <h4 class="font-semibold">James Kimani</h4>
+                <p class="text-gray-600 text-sm">HR Manager</p>
+              </div>
+            </div>
+            <p class="text-gray-700">
+              "As an employer, TechLink has simplified our recruitment process. We've hired top tech talent quickly and efficiently."
+            </p>
+            <div class="mt-4 text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to Action -->
+      <div class="bg-gradient-to-r from-primary to-blue-800 rounded-xl p-8 text-center mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Ready to Advance Your IT Career in Kenya?</h2>
+        <p class="text-gray-200 mb-6 max-w-2xl mx-auto">
+          Join thousands of IT professionals and employers on Kenya's premier tech job platform
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="javascript:void(0)" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-md font-medium text-lg">
+            Create an Account
+          </a>
+          <a href="javascript:void(0)" class="border border-white text-white hover:bg-white hover:text-primary px-6 py-3 rounded-md font-medium text-lg transition-all">
+            Learn More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth Pages -->
+    <section id="auth-page" class="page">
+      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden my-8">
+        <div class="md:flex">
+          <div class="md:w-1/2 bg-gradient-to-r from-primary to-blue-800 p-8 text-white flex flex-col justify-center">
+            <h2 class="text-3xl font-bold mb-4">Welcome to TechLink</h2>
+            <p class="mb-6">Connect with the best IT opportunities and talent across Kenya</p>
+            <div>
+              <div class="flex items-center mb-4">
+                <div class="bg-white text-primary rounded-full p-2 mr-3">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span>Access to thousands of IT jobs</span>
+              </div>
+              <div class="flex items-center mb-4">
+                <div class="bg-white text-primary rounded-full p-2 mr-3">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span>Personalized job matches</span>
+              </div>
+              <div class="flex items-center">
+                <div class="bg-white text-primary rounded-full p-2 mr-3">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span>Free for job seekers</span>
+              </div>
+            </div>
+          </div>
+          <div class="md:w-1/2 p-8">
+            <div class="mb-6 flex border-b">
+              <button id="login-tab" class="w-1/2 pb-2 text-center font-medium border-b-2 border-primary">Login</button>
+              <button id="register-tab" class="w-1/2 pb-2 text-center font-medium text-gray-500">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+              <div class="mb-6">
+                <label class="block text-gray-700 mb-2" for="email">Email Address</label>
+                <input type="email" id="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="your@email.com" required>
+              </div>
+              <div class="mb-6">
+                <div class="flex justify-between mb-2">
+                  <label class="text-gray-700" for="password">Password</label>
+                  <a href="javascript:void(0)" class="text-sm text-primary hover:underline">Forgot Password?</a>
+                </div>
+                <input type="password" id="password" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="••••••••" required>
+              </div>
+              <div class="mb-6">
+                <label class="custom-checkbox">
+                  Remember me
+                  <input type="checkbox" checked>
+                  <span class="checkmark"></span>
+                </label>
+              </div>
+              <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-2 rounded-md font-medium transition-all">
+                Login
+              </button>
+              <div class="text-center mt-4">
+                <span class="text-gray-600">Don't have an account? </span>
+                <a href="javascript:void(0)" class="text-primary hover:underline" id="goto-register">Register</a>
+              </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden">
+              <div class="mb-4">
+                <div class="flex gap-2 mb-4">
+                  <div class="w-1/2">
+                    <label class="block text-gray-700 mb-2" for="register-as">I am a:</label>
+                    <select id="register-as" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                      <option value="job-seeker">Job Seeker</option>
+                      <option value="employer">Employer</option>
+                    </select>
+                  </div>
+                  <div class="w-1/2">
+                    <label class="block text-gray-700 mb-2" for="full-name">Full Name</label>
+                    <input type="text" id="full-name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="John Doe" required>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="block text-gray-700 mb-2" for="register-email">Email Address</label>
+                <input type="email" id="register-email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="your@email.com" required>
+              </div>
+              <div class="mb-4">
+                <label class="block text-gray-700 mb-2" for="register-password">Password</label>
+                <input type="password" id="register-password" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="••••••••" required>
+              </div>
+              <div class="mb-4">
+                <label class="block text-gray-700 mb-2" for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="••••••••" required>
+              </div>
+              <div class="mb-6">
+                <label class="custom-checkbox">
+                  I agree to the <a href="javascript:void(0)" class="text-primary">Terms of Service</a> and <a href="javascript:void(0)" class="text-primary">Privacy Policy</a>
+                  <input type="checkbox" required>
+                  <span class="checkmark"></span>
+                </label>
+              </div>
+              <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-2 rounded-md font-medium transition-all">
+                Create Account
+              </button>
+              <div class="text-center mt-4">
+                <span class="text-gray-600">Already have an account? </span>
+                <a href="javascript:void(0)" class="text-primary hover:underline" id="goto-login">Login</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job Seeker Dashboard -->
+    <section id="job-seeker-dashboard" class="page">
+      <div class="flex flex-col md:flex-row gap-6 mb-8">
+        <div class="md:w-1/4">
+          <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+            <div class="text-center mb-4">
+              <div class="relative inline-block">
+                <img src="https://cdn.pixabay.com/photo/2016/08/20/05/38/avatar-1606916_960_720.png" alt="Profile" class="w-24 h-24 rounded-full mx-auto">
+                <button class="absolute bottom-0 right-0 bg-primary text-white p-1 rounded-full">
+                  <i class="fas fa-pencil-alt"></i>
+                </button>
+              </div>
+              <h3 class="font-bold text-xl mt-2">David Mwangi</h3>
+              <p class="text-gray-600">Software Developer</p>
+            </div>
+            <div class="border-t border-gray-200 pt-4">
+              <p class="flex items-center text-gray-600 mb-2">
+                <i class="fas fa-map-marker-alt w-5"></i>
+                <span>Nairobi, Kenya</span>
+              </p>
+              <p class="flex items-center text-gray-600 mb-2">
+                <i class="fas fa-envelope w-5"></i>
+                <span>david@example.com</span>
+              </p>
+              <p class="flex items-center text-gray-600">
+                <i class="fas fa-phone w-5"></i>
+                <span>+254 712 345 678</span>
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-200">
+              <p class="text-sm text-gray-500 mb-2">Profile Completion</p>
+              <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+              </div>
+              <p class="text-sm text-gray-500 mt-1 text-right">80%</p>
+            </div>
+            <a href="javascript:void(0)" class="mt-4 block text-center bg-primary hover:bg-blue-700 text-white py-2 rounded-md font-medium transition-all">
+              Complete Profile
+            </a>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="javascript:void(0)" class="flex items-center text-gray-700 hover:text-primary">
+                  <i class="fas fa-search w-5"></i>
+                  <span>Find Jobs</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="flex items-center text-gray-700 hover:text-primary">
+                  <i class="fas fa-file-alt w-5"></i>
+                  <span>My Applications</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="flex items-center text-gray-700 hover:text-primary">
+                  <i class="fas fa-bookmark w-5"></i>
+                  <span>Saved Jobs</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="flex items-center text-gray-700 hover:text-primary">
+                  <i class="fas fa-bell w-5"></i>
+                  <span>Notifications</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="flex items-center text-gray-700 hover:text-primary">
+                  <i class="fas fa-user-cog w-5"></i>
+                  <span>Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="md:w-3/4">
+          <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+            <h2 class="font-bold text-xl mb-4">Job Recommendations</h2>
+            <div class="mb-4">
+              <div class="relative">
+                <input type="text" placeholder="Search jobs..." class="w-full pl-10 pr-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <div class="flex items-center bg-gray-100 rounded-full px-3 py-1">
+                <span class="text-sm text-gray-700 mr-2">Category</span>
+                <select class="bg-transparent border-none focus:ring-0 text-sm text-gray-700 pr-6 appearance-none">
+                  <option>All Categories</option>
+                  <option>Software Development</option>
+                  <option>Networking</option>
+                  <option>Cybersecurity</option>
+                  <option>Data Analysis</option>
+                </select>
+              </div>
+              <div class="flex items-center bg-gray-100 rounded-full px-3 py-1">
+                <span class="text-sm text-gray-700 mr-2">Location</span>
+                <select class="bg-transparent border-none focus:ring-0 text-sm text-gray-700 pr-6 appearance-none">
+                  <option>All Locations</option>
+                  <option>Nairobi</option>
+                  <option>Mombasa</option>
+                  <option>Kisumu</option>
+                  <option>Remote</option>
+                </select>
+              </div>
+              <div class="flex items-center bg-gray-100 rounded-full px-3 py-1">
+                <span class="text-sm text-gray-700 mr-2">Experience</span>
+                <select class="bg-transparent border-none focus:ring-0 text-sm text-gray-700 pr-6 appearance-none">
+                  <option>All Levels</option>
+                  <option>Entry Level</option>
+                  <option>Mid Level</option>
+                  <option>Senior Level</option>
+                </select>
+              </div>
+              <button class="bg-gray-100 hover:bg-gray-200 rounded-full px-3 py-1 text-sm text-gray-700">
+                <i class="fas fa-sliders-h mr-1"></i> More Filters
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <div class="job-card bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-all">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex">
+                    <div class="bg-gray-100 rounded-md p-2 mr-3 h-12 w-12 flex items-center justify-center">
+                      <span class="font-bold text-primary">MS</span>
+                    </div>
+                    <div>
+                      <h3 class="font-bold text-lg">Senior Full Stack Developer</h3>
+                      <p class="text-gray-600 text-sm">Microsoft East Africa, Nairobi</p>
+                    </div>
+                  </div>
+                  <button class="text-gray-400 hover:text-primary">
+                    <i class="far fa-bookmark"></i>
+                  </button>
+                </div>
+                <div class="mb-3">
+                  <div class="flex flex-wrap gap-2 mb-2">
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">AWS</span>
+                  </div>
+                  <p class="text-gray-700 text-sm line-clamp-2">
+                    We are looking for an experienced Full Stack Developer to join our dynamic team, creating scalable software solutions...
+                  </p>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center text-gray-500 text-sm">
+                    <span class="mr-3"><i class="fas fa-money-bill-wave mr-1"></i> KSh 120K - 180K</span>
+                    <span><i class="far fa-clock mr-1"></i> Full-time</span>
+                  </div>
+                  <a href="javascript:void(0)" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded text-sm">Apply Now</a>
+                </div>
+              </div>
+
+              <div class="job-card bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-all">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex">
+                    <div class="bg-gray-100 rounded-md p-2 mr-3 h-12 w-12 flex items-center justify-center">
+                      <span class="font-bold text-primary">EB</span>
+                    </div>
+                    <div>
+                      <h3 class="font-bold text-lg">Cybersecurity Specialist</h3>
+                      <p class="text-gray-600 text-sm">Equity Bank, Nairobi</p>
+                    </div>
+                  </div>
+                  <button class="text-gray-400 hover:text-primary">
+                    <i class="far fa-bookmark"></i>
+                  </button>
+                </div>
+                <div class="mb-3">
+                  <div class="flex flex-wrap gap-2 mb-2">
+                    <span class="skill-tag">Network Security</span>
+                    <span class="skill-tag">CISSP</span>
+                    <span class="skill-tag">Firewall</span>
+                    <span class="skill-tag">Penetration Testing</span>
+                  </div>
+                  <p class="text-gray-700 text-sm line-clamp-2">
+                    Join our team to implement security measures that protect our organization's computer networks and systems from infiltration and cyberattacks...
+                  </p>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center text-gray-500 text-sm">
+                    <span class="mr-3"><i class="fas fa-money-bill-wave mr-1"></i> KSh 150K - 200K</span>
+                    <span><i class="far fa-clock mr-1"></i> Full-time</span>
+                  </div>
+                  <a href="javascript:void(0)" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded text-sm">Apply Now</a>
+                </div>
+              </div>
+
+              <div class="job-card bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-all">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex">
+                    <div class="bg-gray-100 rounded-md p-2 mr-3 h-12 w-12 flex items-center justify-center">
+                      <span class="font-bold text-primary">AB</span>
+                    </div>
+                    <div>
+                      <h3 class="font-bold text-lg">UI/UX Designer</h3>
+                      <p class="text-gray-600 text-sm">Andela, Remote</p>
+                    </div>
+                  </div>
+                  <button class="text-gray-400 hover:text-primary">
+                    <i class="far fa-bookmark"></i>
+                  </button>
+                </div>
+                <div class="mb-3">
+                  <div class="flex flex-wrap gap-2 mb-2">
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Adobe XD</span>
+                    <span class="skill-tag">UI Design</span>
+                    <span class="skill-tag">User Research</span>
+                  </div>
+                  <p class="text-gray-700 text-sm line-clamp-2">
+                    We're looking for a talented UI/UX Designer to create amazing user experiences for our products. You will work closely with developers and product managers...
+                  </p>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center text-gray-500 text-sm">
+                    <span class="mr-3"><i class="fas fa-money-bill-wave mr-1"></i> KSh 90K - 130K</span>
+                    <span><i class="far fa-clock mr-1"></i> Full-time</span>
+                  </div>
+                  <a href="javascript:void(0)"
